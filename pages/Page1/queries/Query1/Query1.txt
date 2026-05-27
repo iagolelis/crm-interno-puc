@@ -1,0 +1,11 @@
+select *
+from leads
+where 
+  ({{InputBusca.text || ''}} = '' 
+    OR nome ilike '%' || {{InputBusca.text}} || '%' 
+    OR empresa ilike '%' || {{InputBusca.text}} || '%')
+  AND ({{SelectStatus.selectedOptionValue || ''}} = '' 
+    OR status = {{SelectStatus.selectedOptionValue}})
+order by id
+limit {{Table1.pageSize || 10}}
+offset {{Table1.pageOffset || 0}};
